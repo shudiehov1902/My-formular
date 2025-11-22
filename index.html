@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8" >
+    <meta name="viewport" content="width=device-width, initial-scale=1" >
+    <title>Formulár</title>
+    <link rel="stylesheet" href="css/main.css" >
+    <script defer src="js/main.js"></script>
+
+</head>
+<body>
+
+
+    <h1>Formulár</h1>
+
+
+
+    <form action="https://form2mail.iolab.sk/form2mail.php"  id = "myForm" method="post" enctype="multipart/form-data" autocomplete="off">
+        <input type="hidden" name="apikey" value="f2804e9dee0d5ba2d78183b193de605b">
+        <input type="hidden" name="from" value="xshudiehov@stuba.sk">
+        <input type="hidden" name="sender" value="Vladyslav Shudiehov">
+        <input type="hidden" name="to" value="feistu01@gmail.com">
+        <input type="hidden" name="subject" value="Data formularu">
+        <input type="hidden" name="redirectOk" value="https://www.stuba.sk">
+        <input type="hidden" name="redirectFalse" value="https://example.com">
+
+
+        <div class="column">
+            <label for="name" class="req">Meno:</label>
+            <input type="text" id="name"  name="Meno" maxlength="30">
+            <small class="hint" id="hint-name">Min. 3 znaky.</small>
+
+            <span class="error" id="error-name"></span><br>
+
+
+
+            <label for="surname" class="req">Priezvisko:</label>
+            <input type="text" id="surname" name="Priezvisko" maxlength="30">
+            <small class="hint" id="hint-surname">Min. 3 znaky.</small>
+            <span class="error" id="error-surname"></span><br>
+
+            <label for="email" class="req" >Email:</label>
+            <input type="email" id="email" name="Email" maxlength="50" >
+            <small class="hint" id="hint-email">meno@domena.tld, TLD 2–4 písmená.</small>
+            <span class="error" id="error-email"></span><br>
+
+
+            <label for="age" class="req">Vek:</label>
+            <input type="number" id="age" name="Vek" min="0" max="120" >
+            <small class="hint" id="hint-age">Celé číslo 0–120. Musí sedieť s dátumom narodenia.</small>
+            <span class="error" id="error-age"></span><br>
+
+            <label for="dob" class="req">Dátum narodenia:</label>
+            <input type="date" id="dob" name="Dat_narodenia" >
+            <small class="hint" id="hint-dob">Dátum v minulosti.</small>
+            <span class="error" id="error-dob"></span><br>
+
+
+
+            Pohlavie:<br>
+            <label >
+                <input type="radio" name="Pohlavie" value="male">
+                Muž
+            </label>
+            <label>
+                <input type="radio" name="Pohlavie" value="female">
+                Žena
+            </label>
+            <label>
+                <input type="radio" name="Pohlavie" value="other">
+                Iné
+            </label>
+
+
+            <span class="error" id="error-gender"></span><br>
+
+            <fieldset  >
+                <legend class="req">Telefón v medzinárodnom formáte</legend>
+
+
+                <label for="phone-prefix">Predvoľba:</label>
+                <select id="phone-prefix">
+                    <option value="">— vyberte —</option>
+                    <option value="+421">+421 (SK)</option>
+                    <option value="+420">+420 (CZ)</option>
+                    <option value="+380">+380 (UA)</option>
+                    <option value="+48">+48 (PL)</option>
+                    <option value="+43">+43 (AT)</option>
+                    <option value="+49">+49 (DE)</option>
+                    <option value="+44">+44 (UK)</option>
+                    <option value="+1">+1 (US/CA)</option>
+
+                </select>
+
+                <label for="phone-number">Číslo:</label>
+                <input id="phone-number" type="tel" inputmode="tel" placeholder="901234567" maxlength="15">
+                <br>
+                <small class="hint" id="hint-phone">Zvoľte predvoľbu, číslo bez úvodnej nuly. Spolu 8–15 číslic.</small>
+                <span class="error" id="error-phone"></span>
+
+
+                <input type="hidden" id="phone-e164" name="phone">
+            </fieldset>
+
+        </div>
+
+
+        <div class="column" >
+            <fieldset class="block">
+                <legend>Pre akú udalosť si rezervujete športový priestor?</legend>
+
+                <label><input type="checkbox" id="event-birthday"> Narodeninová oslava</label><br>
+                <label><input type="checkbox" id="event-teambuilding"> Teambuilding</label><br>
+                <label><input type="checkbox" id="event-individual"> Individuálny tréning</label><br>
+                <label><input type="checkbox" id="event-group"> Skupinový tréning</label><br>
+
+                <label for = "event-other">
+                    <input type="checkbox" id="event-other"> Iné, uveďte aká
+                </label>
+                    <input id="event-other-text" type="text" class="hidden" placeholder="Popíšte udalosť" maxlength="50">
+                <label for="event-other-text" class="hidden"></label>
+
+
+                <br>
+                <span class="error" id="error-event"></span>
+            </fieldset>
+
+            <label for="facility" class="req">Priestor (typ):</label>
+            <select id="facility" name="Priestor_typ">
+                <option value="">— vyberte —</option>
+            </select>
+            <span class="error" id="error-facility"></span><br>
+
+            <label for="place" class="req">Konkrétne miesto:</label>
+            <select id="place" name="Priestor_miesto" disabled>
+                <option value="">— najprv vyberte typ —</option>
+            </select>
+            <span class="error" id="error-place"></span><br>
+
+            <label for="gear" class="req">Časový úsek/Cena:</label>
+            <select id="gear" name="Priestor_vybava" disabled>
+                <option value="">— najprv vyberte miesto —</option>
+            </select>
+            <span class="error" id="error-gear"></span><br>
+
+
+            <fieldset>
+                <legend class="req">Spôsob platby</legend>
+                <label><input type="radio" name="payment" id="pay_card"    value="card"  checked> Kreditná karta</label>
+                <label><input type="radio" name="payment" id="pay_invoice" value="invoice" > Platba na faktúru</label>
+                <label><input type="radio" name="payment" id="pay_cash"    value="cash"> Hotovosť</label>
+                <span class="error" id="error-payment"></span><br>
+            </fieldset>
+
+
+            <div id="section-card">
+
+                <label for="card_name">Meno:</label>
+                <input id="card_name" type="text" name="Сard name" maxlength="50"><br>
+                <span class="error" id="error-card-name"></span>
+
+                <label for="card_number">Čislo karty:</label>
+                <input id="card_number" type="text" name="Card number" inputmode="numeric" placeholder="4111 1111 1111 1111" maxlength="19"><br>
+                <small class="hint" id="hint-card_number">13–19 číslic, musí prejsť Luhnovou kontrolou.</small>
+                <span class="error" id="error-card-number"></span>
+                <label for="card_expiry">Expiration :</label>
+                <input id="card_expiry" type="text" name="Expiration" placeholder="MM/YY" maxlength="5"><br>
+                <small class="hint" id="hint-card_expiry">Formát MM/YY.</small>
+                <span class="error" id="error-card-expiry"></span>
+                <label for="card_cvc">CVV:</label>
+                <input id="card_cvc" type="text"  name="CVV" inputmode="numeric" maxlength="3"><br>
+                <small class="hint" id="hint-card_cvc">3 číslice.</small>
+                <span class="error" id="error-card-cvc"></span>
+
+            </div>
+
+
+            <div id="section-invoice" class="hidden">
+
+                <label for="inv-name">Názov firmy:</label>
+                <input id="inv-name" name="Firm name" type="text" maxlength="50"><br>
+                <span class="error" id="error-inv-name"></span>
+                <label for="inv-ico">IČO:</label>
+                <input id="inv-ico" name=" ICO" type="text" maxlength="8"><br>
+                <small class="hint" id="hint-inv_ico">Presne 8 číslic.</small>
+                <span class="error" id="error-inv-ico"></span>
+                <label for="inv-dic">DIČ:</label>
+                <input id="inv-dic"  name="DIČ:" type="text" maxlength="10"><br>
+                <small class="hint" id="hint-inv_dic">Presne 10 číslic.</small>
+
+                <span class="error" id="error-inv-dic"></span>
+                <label  for="inv-addr" >Adresa (fakturačná):</label>
+                <input id="inv-addr" name="address" type="text" maxlength="50"><br>
+                <span class="error" id="error-inv-addr"></span>
+            </div>
+
+            <label for="message">Správa:</label>
+            <textarea
+
+                    id="message"
+                    name="Dodatocna_sprava"
+                    rows="4"
+                    cols="30"
+                    maxlength="300"
+            ></textarea>
+
+
+
+        </div>
+
+
+
+
+
+
+        <span class="error" id="error-message"></span><br>
+
+
+
+        <input type="submit" value="Odoslať">
+
+
+    </form>
+
+    <div id="preview-overlay" class="modal-overlay hidden">
+        <div class="modal">
+            <h2>Náhľad objednávky</h2>
+
+            <div id="preview-content" class="modal-content">
+
+            </div>
+
+            <div class="modal-total">
+                Spolu: <strong id="preview-total">0 €</strong>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" id="preview-edit">Upraviť</button>
+                <button type="button" id="preview-send" class="primary">Potvrdiť a odoslať</button>
+            </div>
+        </div>
+    </div>
+
+    <button type="button" id="btn-author">Zobraziť meno autora</button><br>
+
+    <p id="author-name" class="hidden">
+        <strong>Meno autora:</strong> Vladyslav Shudiehov
+    </p>
+
+
+
+
+</body>
+</html>
